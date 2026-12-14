@@ -1,10 +1,10 @@
 # Evidence card ЛР7 — Еськов Владимир
 
 - Студент: Еськов Владимир Сергеевич, группа Т.МО41, команда team-3, GitHub @ESKoVV
-- Роль в ЛР7: API contract (в ЛР5 — quality)
+- Роль в ЛР7: контракт сервиса предсказаний; ЛР6 посвящена контейнеризации
 - Issue: https://github.com/ESKoVV/T26_MLOps/issues/11
 - Pull request: https://github.com/ESKoVV/T26_MLOps/pull/12
-- Контрольная версия: tag `lr7-v1` (ставится после review и merge)
+- Контрольная версия: tag [lr7-v1](https://github.com/ESKoVV/T26_MLOps/tree/lr7-v1), commit `c5212e4`
 
 ## Личный вклад
 
@@ -23,6 +23,8 @@ Stack trace или PII в ответе; ловит `test_internal_error_returns_
 ## Воспроизведение
 
 `python scripts/api_contract_smoke.py --base-url http://127.0.0.1:8080 --output reports/api/lr7-contract-smoke.json`
+
+Проверка 14.12.2026 выполнена из отдельного checkout тега. Пройдены 14 тестов файла `tests/test_api_contract.py` и все четыре сценария реального HTTP-сервиса. Для корректного запроса получен HTTP 200, для ошибок входных данных проверены ответы 422 и request ID. [Схема OpenAPI](https://github.com/ESKoVV/T26_MLOps/blob/lr7-v1/reports/openapi/lr7-openapi.json).
 
 ## Review
 
