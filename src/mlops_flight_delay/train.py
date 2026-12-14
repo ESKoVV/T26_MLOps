@@ -23,19 +23,34 @@ def train_model(
     data_path: Path,
     model_path: Path,
     *,
+    feast_repo: Path | None = None,
     n_estimators: int = 80,
     max_depth: int = 4,
     random_state: int = 42,
 ) -> float:
     data = pd.read_csv(data_path)
-    missing = set(FEATURES + ["FlightDate", "ArrDelay"]) - set(data.columns)
+    features = FEATURES
+    if feast_repo is not None:
+        from feast import FeatureStore
+
+        store = FeatureStore(repo_path=str(feast_repo.resolve()))
+        entities = data[["Carrier", "event_time", "ArrDelay"]].copy()
+        entities["event_timestamp"] = pd.to_datetime(entities.pop("event_time"), utc=True)
+        features = ["trailing_delay_rate", "flights_last_24h"]
+        data = store.get_historical_features(
+            entity_df=entities, features=[f"carrier_daily:{name}" for name in features]
+        ).to_df()
+        if len(data) != len(entities):
+            raise ValueError("Feast retrieval changed the number of training events")
+        data["FlightDate"] = data["event_timestamp"].dt.normalize()
+    missing = set(features + ["FlightDate", "ArrDelay"]) - set(data.columns)
     if missing:
         raise ValueError(f"Отсутствуют обязательные столбцы: {sorted(missing)}")
-    if data[FEATURES + ["ArrDelay"]].isna().any().any():
+    if data[features + ["ArrDelay"]].isna().any().any():
         raise ValueError("Обучающие данные содержат пропуски")
 
     data = sort_by_event_time(data)
-    x = data[FEATURES]
+    x = data[features]
     y = delay_target(data["ArrDelay"])
     if y.nunique() < 2:
         raise ValueError("Для обучения нужны примеры обоих классов")
@@ -61,7 +76,7 @@ def train_model(
     joblib.dump(
         {
             "model": model,
-            "features": FEATURES,
+            "features": features,
             "version": "0.2.0",
             "split": {"train_end": train_end, "validation_end": validation_end},
             "validation_roc_auc": float(validation_score),
@@ -84,10 +99,12 @@ def main() -> None:
     parser.add_argument("--n-estimators", type=int, default=80)
     parser.add_argument("--max-depth", type=int, default=4)
     parser.add_argument("--random-state", type=int, default=42)
+    parser.add_argument("--feast-repo", type=Path, help="Retrieve training features from Feast")
     args = parser.parse_args()
     score = train_model(
         args.data,
         args.model,
+        feast_repo=args.feast_repo,
         n_estimators=args.n_estimators,
         max_depth=args.max_depth,
         random_state=args.random_state,
