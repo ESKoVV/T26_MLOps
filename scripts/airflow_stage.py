@@ -28,8 +28,8 @@ def main():
     prepared = run / "prepared.csv"
     model = run / "model.joblib"
     if args.stage == "preprocess":
-        data = Path("data/flights_sample.csv")
-        validate_stage(data, Path("data/contract.json"), run / "validation.json")
+        data = Path("data/bts/atl_2026.csv")
+        validate_stage(data, Path("data/contract_bts.json"), run / "validation.json")
         result = preprocess_stage(data, prepared)
         (run / "preprocess.json").write_text(json.dumps(result))
     elif args.stage == "train":
