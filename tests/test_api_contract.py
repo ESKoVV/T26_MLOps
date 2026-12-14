@@ -86,6 +86,7 @@ def test_openapi_references_response_and_error_models(client) -> None:
     ref = lambda code: responses[code]["content"]["application/json"]["schema"]["$ref"]
     assert ref("200").endswith("/PredictionResponse")
     assert ref("422").endswith("/ErrorResponse")
+    assert ref("500").endswith("/ErrorResponse")
     assert ref("503").endswith("/ErrorResponse")
     body = schema["paths"]["/predict"]["post"]["requestBody"]["content"]["application/json"]
     assert body["schema"]["$ref"].endswith("/PredictionRequest")
