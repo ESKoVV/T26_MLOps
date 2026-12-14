@@ -283,7 +283,11 @@ def create_app(model_path: Path | None = None) -> FastAPI:
     @api.post(
         "/predict",
         response_model=PredictionResponse,
-        responses={422: {"model": ErrorResponse}, 503: {"model": ErrorResponse}},
+        responses={
+            422: {"model": ErrorResponse},
+            500: {"model": ErrorResponse},
+            503: {"model": ErrorResponse},
+        },
         tags=["prediction"],
         summary="Получить вероятность задержки рейса",
     )
