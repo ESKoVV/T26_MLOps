@@ -1,0 +1,29 @@
+{
+  "feast_version": "0.67.0",
+  "feature_view": "carrier_daily",
+  "available_time_used_as_event_timestamp": true,
+  "materialization_window_utc": [
+    "2026-01-01",
+    "2026-03-02"
+  ],
+  "online_store": "sqlite",
+  "materialized_carriers_verified": 12,
+  "offline_store": "file",
+  "method": "get_historical_features",
+  "features": [
+    "trailing_delay_rate",
+    "flights_last_24h"
+  ],
+  "rows": 8930,
+  "lookup_keys": 1274,
+  "history_rows": 705,
+  "rows_matching_independent_asof": 8930,
+  "split_rows": [
+    4822,
+    1557,
+    2551
+  ],
+  "validation_auc": 0.5512850512850512,
+  "test_auc": 0.523884102377413,
+  "model_sha256": "5fb2fe74834302568a9f2bb7d054c1475dee9d1ec92626f21d7c258e75cd0a23"
+}

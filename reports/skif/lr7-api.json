@@ -1,0 +1,35 @@
+{
+  "git_tag": "lr7-v1",
+  "source_commit": "c5212e4474a844a5e6f5e62bd1c1ad84fc6518c5",
+  "image_id": "sha256:3e7f661e4b50e513afdffdd9d74d46c5196d79bf6e98aa6c3a308a98a37e18ad",
+  "image_tag": "mlops-flight-delay:lr7-cache-c5212e4",
+  "build": "Dockerfile from lr7-v1, with local wheel mirror mounted for dependency installation",
+  "image_build_tests": 45,
+  "tag_api_contract_tests": 14,
+  "container_http_cases": [
+    {
+      "case": "valid",
+      "expected_status": 200,
+      "actual_status": 200,
+      "x_request_id": "lr7-smoke"
+    },
+    {
+      "case": "hour_out_of_range",
+      "expected_status": 422,
+      "actual_status": 422,
+      "x_request_id": "lr7-smoke"
+    },
+    {
+      "case": "unknown_field",
+      "expected_status": 422,
+      "actual_status": 422,
+      "x_request_id": "lr7-smoke"
+    },
+    {
+      "case": "wrong_type",
+      "expected_status": 422,
+      "actual_status": 422,
+      "x_request_id": "lr7-smoke"
+    }
+  ]
+}
