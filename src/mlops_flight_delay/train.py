@@ -37,11 +37,12 @@ def train_model(
         entities = data[["Carrier", "event_time", "ArrDelay"]].copy()
         entities["event_timestamp"] = pd.to_datetime(entities.pop("event_time"), utc=True)
         features = ["trailing_delay_rate", "flights_last_24h"]
-        data = store.get_historical_features(
-            entity_df=entities, features=[f"carrier_daily:{name}" for name in features]
+        keys = ["Carrier", "event_timestamp"]
+        historical = store.get_historical_features(
+            entity_df=entities[keys].drop_duplicates(),
+            features=[f"carrier_daily:{name}" for name in features],
         ).to_df()
-        if len(data) != len(entities):
-            raise ValueError("Feast retrieval changed the number of training events")
+        data = entities.merge(historical, on=keys, how="left", validate="many_to_one")
         data["FlightDate"] = data["event_timestamp"].dt.normalize()
     missing = set(features + ["FlightDate", "ArrDelay"]) - set(data.columns)
     if missing:
