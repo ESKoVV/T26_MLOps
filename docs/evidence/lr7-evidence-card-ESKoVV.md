@@ -26,6 +26,8 @@ Stack trace или PII в ответе; ловит `test_internal_error_returns_
 
 Проверка 14.12.2026 выполнена из отдельного checkout тега. Пройдены 14 тестов файла `tests/test_api_contract.py` и все четыре сценария реального HTTP-сервиса. Для корректного запроса получен HTTP 200, для ошибок входных данных проверены ответы 422 и request ID. [Схема OpenAPI](https://github.com/ESKoVV/T26_MLOps/blob/lr7-v1/reports/openapi/lr7-openapi.json).
 
+Образ ЛР7 собран из исходников тега с локальным зеркалом Python-пакетов. Image ID — `sha256:3e7f661e4b50e513afdffdd9d74d46c5196d79bf6e98aa6c3a308a98a37e18ad`. В стадии сборки прошли 45 тестов. После запуска контейнера проверены HTTP 200 и три ответа 422. [Протокол образа и HTTP-сценариев](../../reports/skif/lr7-api.json).
+
 ## Review
 
 Нужно review участника, который не является автором (@Babidjon1337, @HollowInsideBro или @KavaleristovaSofia).
